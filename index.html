@@ -53,13 +53,15 @@
     position:relative;font-size:clamp(10px,3.4vw,19px);width:11em;height:13em;background:none;border:0;cursor:pointer;color:inherit;font-family:inherit;
     display:block;outline:none;
   }
+  .gt{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0;pointer-events:none}
+  label.gift{-webkit-user-select:none;user-select:none}
   .gift.red{--box:#a5233a;--box2:#741527;--rib:#f4dfa4;--rib2:#d4b360}
   .gift:focus-visible .body{outline:3px solid #ffd37a;outline-offset:4px}
   .gift .float{position:absolute;inset:0;animation:bob 3.2s ease-in-out infinite}
   .gift.red .float{animation-delay:-1.6s}
-  .gift.opened .float,.gift.shaking .float{animation:none}
+  :is(#g1:checked ~ main .blue,#g2:checked ~ main .red) .float{animation:none}
   @keyframes bob{50%{transform:translateY(-.5em)}}
-  .gift.shaking{animation:shake .7s ease-in-out}
+  :is(#g1:checked ~ main .blue,#g2:checked ~ main .red){animation:shake .7s ease-in-out}
   @keyframes shake{
     0%,100%{transform:rotate(0)}
     10%{transform:rotate(-5deg) translateX(-3px)}20%{transform:rotate(5deg) translateX(3px)}
@@ -71,7 +73,7 @@
   .glow{position:absolute;left:50%;top:48%;width:20em;height:20em;margin:-10em 0 0 -10em;border-radius:50%;
     background:radial-gradient(circle,rgba(255,236,170,.95) 0%,rgba(255,200,90,.45) 30%,rgba(255,200,90,0) 65%);
     opacity:0;transform:scale(.2);pointer-events:none}
-  .gift.open .glow{animation:burst 1.4s ease-out forwards}
+  :is(#g1:checked ~ main .blue,#g2:checked ~ main .red) .glow{animation:burst 1.4s .7s ease-out forwards}
   @keyframes burst{0%{opacity:0;transform:scale(.2)}25%{opacity:1}100%{opacity:0;transform:scale(1.3)}}
 
   .body{position:absolute;left:.75em;bottom:0;width:9.5em;height:6.6em;z-index:3;border-radius:.35em;
@@ -82,9 +84,9 @@
   .body::after{content:"♥";position:absolute;left:12%;top:34%;font-size:1.2em;color:rgba(255,255,255,.25)}
 
   .peek{position:absolute;left:1.1em;bottom:.9em;width:8.8em;z-index:2;border-radius:.35em;overflow:hidden;
-    box-shadow:0 .3em 1em rgba(0,0,0,.4);transform:translateY(0) rotate(0);transition:transform 1s cubic-bezier(.2,1.3,.4,1) .35s;background:#fff}
+    box-shadow:0 .3em 1em rgba(0,0,0,.4);transform:translateY(0) rotate(0);transition:transform 1s cubic-bezier(.2,1.3,.4,1) .95s;background:#fff}
   .peek img{display:block;width:100%;height:auto}
-  .gift.open .peek{transform:translateY(-4.9em) rotate(var(--tilt,-4deg))}
+  :is(#g1:checked ~ main .blue,#g2:checked ~ main .red) .peek{transform:translateY(-4.9em) rotate(var(--tilt,-4deg))}
   .gift.red{--tilt:4deg}
 
   .lid{position:absolute;left:.25em;bottom:6.5em;width:10.5em;height:2.3em;z-index:4;border-radius:.35em;
@@ -92,7 +94,7 @@
     box-shadow:0 .25em .6em rgba(0,0,0,.3), inset 0 -.35em .6em rgba(0,0,0,.2);transform-origin:50% 100%}
   .lid::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:1.7em;transform:translateX(-50%);
     background:linear-gradient(90deg,var(--rib2),var(--rib) 35%,var(--rib) 65%,var(--rib2))}
-  .gift.open .lid{animation:lidfly 1s cubic-bezier(.3,.7,.4,1) forwards}
+  :is(#g1:checked ~ main .blue,#g2:checked ~ main .red) .lid{animation:lidfly 1s .7s cubic-bezier(.3,.7,.4,1) forwards}
   @keyframes lidfly{
     0%{transform:translate(0,0) rotate(0);opacity:1}
     35%{transform:translate(-.5em,-5em) rotate(-10deg);opacity:1}
@@ -111,12 +113,12 @@
 
   .tag{position:absolute;left:0;right:0;bottom:-3em;font-weight:700;font-size:1.15em;color:#ffe8c4;text-shadow:0 1px 6px rgba(0,0,0,.6);letter-spacing:.02em}
   .tag small{display:block;font-weight:500;font-size:.72em;opacity:.8}
-  .gift.opened .tag small::before{content:"Toca para ver tu cupón"}
-  .gift:not(.opened) .tag small::before{content:"Toca para abrir"}
+  :is(#g1:checked ~ main .blue,#g2:checked ~ main .red) .tag small::before{content:"¡Mira tu cupón!"}
+  .tag small::before{content:"Toca para abrir"}
 
   .final{margin-top:clamp(56px,10vh,90px);font-family:'Mountains of Christmas',cursive;font-size:clamp(1.5rem,6vw,2.2rem);color:#ffd37a;
-    opacity:0;transform:translateY(10px);transition:opacity 1s,transform 1s;text-shadow:0 0 14px rgba(255,200,100,.4)}
-  .final.show{opacity:1;transform:none}
+    opacity:.95;text-shadow:0 0 14px rgba(255,200,100,.4)}
+  
 
   /* suelo y arbolitos */
   .ground{position:fixed;left:0;right:0;bottom:0;height:90px;z-index:1;pointer-events:none}
@@ -126,17 +128,20 @@
   .orn{animation:tw 2.4s ease-in-out infinite}
 
   /* visor del cupón */
-  .overlay{position:fixed;inset:0;z-index:20;display:none;align-items:center;justify-content:center;padding:18px;
-    background:rgba(6,10,28,.82);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
-  .overlay.show{display:flex;animation:fade .35s ease-out}
-  @keyframes fade{from{opacity:0}}
-  .card{position:relative;max-width:min(94vw,920px);max-height:90vh;display:flex;flex-direction:column;align-items:center;gap:14px;
-    animation:cardin .75s cubic-bezier(.2,1.2,.35,1)}
+  .ov{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;padding:18px;
+    background:rgba(6,10,28,.84);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);
+    opacity:0;visibility:hidden;pointer-events:none}
+  #g1:checked ~ .ov1,#g2:checked ~ .ov2{animation:ovin .5s 1.7s forwards}
+  @keyframes ovin{to{opacity:1;visibility:visible;pointer-events:auto}}
+  .bd{position:absolute;inset:0;cursor:pointer}
+  .card{position:relative;z-index:1;max-width:min(94vw,920px);max-height:90vh;display:flex;flex-direction:column;align-items:center;gap:14px;
+    }
+  #g1:checked ~ .ov1 .card,#g2:checked ~ .ov2 .card{animation:cardin .75s 1.7s cubic-bezier(.2,1.2,.35,1) both}
   @keyframes cardin{0%{transform:translateY(40px) scale(.3) rotate(-8deg);opacity:0}100%{transform:none;opacity:1}}
   .card img{display:block;max-width:100%;max-height:72vh;width:auto;height:auto;border-radius:14px;box-shadow:0 0 0 3px rgba(255,235,190,.5),0 0 60px rgba(255,214,140,.45),0 20px 50px rgba(0,0,0,.6)}
   .card .msg{font-family:'Mountains of Christmas',cursive;font-size:clamp(1.3rem,5vw,1.9rem);color:#ffd37a;text-shadow:0 0 12px rgba(255,200,100,.4)}
-  .close{font:inherit;font-weight:700;font-size:1rem;color:#3a1230;background:linear-gradient(#ffe9b8,#f3c46c);border:0;border-radius:999px;padding:.7em 1.8em;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.4)}
-  .close:active{transform:scale(.96)}
+  .close{display:inline-block;font:inherit;font-weight:700;font-size:1rem;color:#3a1230;background:linear-gradient(#ffe9b8,#f3c46c);border:0;border-radius:999px;padding:.7em 1.8em;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.4)}
+
 
   @media (max-width:420px){.gifts{gap:14px}.gift{width:10.5em}}
   @media (prefers-reduced-motion:reduce){
@@ -149,13 +154,14 @@
 <canvas id="snow"></canvas>
 <div class="lights" id="lights"></div>
 
+<input type="checkbox" class="gt" id="g1"><input type="checkbox" class="gt" id="g2">
 <main>
   <h1>¡Feliz <span>Navidad</span>!</h1>
   <p class="sub">Tienes 2 regalos esperándote ♥</p>
   <p class="hint">✨ Toca un regalo para abrirlo ✨</p>
 
   <div class="gifts">
-    <button class="gift blue" data-i="0" aria-label="Abrir el regalo azul">
+    <label class="gift blue" for="g1" aria-label="Abrir el regalo azul">
       <div class="glow"></div>
       <div class="float">
         <div class="shadow"></div>
@@ -164,9 +170,9 @@
         <div class="lid"><div class="bow"><u></u><u></u><i></i><i></i><b></b></div></div>
       </div>
       <div class="tag">Regalo 1<small></small></div>
-    </button>
+    </label>
 
-    <button class="gift red" data-i="1" aria-label="Abrir el regalo rojo">
+    <label class="gift red" for="g2" aria-label="Abrir el regalo rojo">
       <div class="glow"></div>
       <div class="float">
         <div class="shadow"></div>
@@ -175,10 +181,10 @@
         <div class="lid"><div class="bow"><u></u><u></u><i></i><i></i><b></b></div></div>
       </div>
       <div class="tag">Regalo 2<small></small></div>
-    </button>
+    </label>
   </div>
 
-  <p class="final" id="final">Con todo mi amor, Cami ♥</p>
+  <p class="final">Con todo mi amor, Cami ♥</p>
 </main>
 
 <!-- arbolitos -->
@@ -206,11 +212,20 @@
   <path d="M0 58 Q80 34 170 56 T330 52 T400 58 V90 H0Z" fill="#cfdcf0"/>
 </svg></div>
 
-<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-label="Tu cupón">
-  <div class="card" id="card">
-    <img id="big" alt="Cupón de regalo">
-    <div class="msg" id="msg">¡Feliz Navidad! ♥</div>
-    <button class="close" id="close">Cerrar</button>
+<div class="ov ov1" role="dialog" aria-label="Tu cupón">
+  <label class="bd" for="g1"></label>
+  <div class="card">
+    <img src="cupon-dia-especial.jpg" alt="Cupón para un día especial, organizado por mí">
+    <div class="msg">¡Un día especial, solo para ti! ♥</div>
+    <label class="close" for="g1">Cerrar</label>
+  </div>
+</div>
+<div class="ov ov2" role="dialog" aria-label="Tu cupón">
+  <label class="bd" for="g2"></label>
+  <div class="card">
+    <img src="cupon-zapatos.jpg" alt="Cupón especial: vale por unos zapatos">
+    <div class="msg">¡Tus zapatos te esperan! ♥</div>
+    <label class="close" for="g2">Cerrar</label>
   </div>
 </div>
 <canvas id="confetti"></canvas>
@@ -218,10 +233,6 @@
 <script>
 (function(){
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const coupons = [
-    {src:'cupon-dia-especial.jpg', alt:'Cupón para un día especial, organizado por mí', msg:'¡Un día especial, solo para ti! ♥'},
-    {src:'cupon-zapatos.jpg', alt:'Cupón especial: vale por unos zapatos', msg:'¡Tus zapatos te esperan! ♥'}
-  ];
 
   /* estrellas */
   const st = document.getElementById('stars');
@@ -305,44 +316,15 @@
     if(parts.length) requestAnimationFrame(loop); else {running=false;cx.clearRect(0,0,cc.width,cc.height)}
   }
 
-  /* regalos */
-  const gifts = [...document.querySelectorAll('.gift')];
-  const overlay = document.getElementById('overlay'), big = document.getElementById('big'),
-        msg = document.getElementById('msg'), closeBtn = document.getElementById('close'),
-        card = document.getElementById('card'), fin = document.getElementById('final');
-  let busy = false, lastFocus = null;
-
-  function show(i){
-    big.src = coupons[i].src; big.alt = coupons[i].alt; msg.textContent = coupons[i].msg;
-    card.style.animation='none'; void card.offsetWidth; card.style.animation='';
-    overlay.classList.add('show');
-    closeBtn.focus({preventScroll:true});
-  }
-  function hide(){
-    overlay.classList.remove('show');
-    if(lastFocus) lastFocus.focus({preventScroll:true});
-    if(gifts.every(g=>g.classList.contains('opened'))) fin.classList.add('show');
-  }
-
-  gifts.forEach(g=>{
-    g.addEventListener('click',()=>{
-      if(busy) return;
-      const i = +g.dataset.i; lastFocus = g;
-      if(g.classList.contains('opened')){ show(i); return; }
-      busy = true;
-      g.classList.add('shaking');
-      setTimeout(()=>{
-        g.classList.remove('shaking');
-        g.classList.add('open','opened');
-        const r = g.getBoundingClientRect();
-        burst(r.left+r.width/2, r.top+r.height*.45);
-        setTimeout(()=>{ show(i); busy=false; }, reduce?100:1500);
-      }, reduce?50:700);
+  /* confeti al abrir (mejora opcional; los regalos abren solo con CSS) */
+  [['g1','.gift.blue'],['g2','.gift.red']].forEach(([id,sel])=>{
+    const box=document.getElementById(id), g=document.querySelector(sel);
+    box.addEventListener('change',()=>{
+      if(!box.checked) return;
+      setTimeout(()=>{ const r=g.getBoundingClientRect(); burst(r.left+r.width/2, r.top+r.height*.45); }, reduce?50:700);
     });
   });
-  closeBtn.addEventListener('click',hide);
-  overlay.addEventListener('click',e=>{ if(e.target===overlay) hide(); });
-  addEventListener('keydown',e=>{ if(e.key==='Escape' && overlay.classList.contains('show')) hide(); });
+  addEventListener('keydown',e=>{ if(e.key==='Escape') document.querySelectorAll('.gt:checked').forEach(c=>c.checked=false); });
 })();
 </script>
 </body>
